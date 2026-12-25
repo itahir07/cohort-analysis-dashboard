@@ -1,0 +1,597 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"customers\",\"activity\",\"KPI Measures\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.132.908.0 (24.08)"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "745ab4f3-b9a5-510d-85d1-fdb3cc854e05",
+        "fromColumn": "customer_id",
+        "fromTable": "activity",
+        "toColumn": "customer_id",
+        "toTable": "customers"
+      }
+    ],
+    "sourceQueryCulture": "en-IN",
+    "tables": [
+      {
+        "name": "customers",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "customer_id",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "43ae9669-174a-5fb8-aef2-e2272de7aa37",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "signup_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-mm-dd",
+            "lineageTag": "43115a50-4fbd-5ceb-afa0-1644d1c8b7b9",
+            "sourceColumn": "signup_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f7ced9d6-22e2-58c1-b7a3-43805ea7b521",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "plan",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "e71b3c11-e5bd-529e-8a2f-6eef1748d94b",
+            "sourceColumn": "plan",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "b8c6e41d-4995-5a1b-8238-1b8eb4b54cb6",
+            "sourceColumn": "country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cohort Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c9437db3-79f7-5ff3-9f37-80f2bc0a3e4a",
+            "sortByColumn": "Cohort Month Sort",
+            "sourceColumn": "Cohort Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cohort Month Sort",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "183f88e6-dffe-5c1c-a63e-d10e3aef8fdd",
+            "sourceColumn": "Cohort Month Sort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Signup Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6095b742-8cd3-59f4-928c-c6805f845b72",
+            "sourceColumn": "Signup Year",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "cb7603f6-8f29-5e62-a1c0-61277cae9edc",
+        "partitions": [
+          {
+            "name": "customers",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\tohir\\OneDrive\\Desktop\\TAHIR_CV\\Cohort_Analysis\\customers.csv\"),[Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"customer_id\", Int64.Type}, {\"signup_date\", type date}, {\"channel\", type text}, {\"plan\", type text}, {\"country\", type text}}),",
+                "    #\"Added Cohort Month\" = Table.AddColumn(#\"Changed Type\", \"Cohort Month\", each Date.ToText([signup_date], \"yyyy-MM\"), type text),",
+                "    #\"Added Cohort Month Sort\" = Table.AddColumn(#\"Added Cohort Month\", \"Cohort Month Sort\", each Date.Year([signup_date]) * 100 + Date.Month([signup_date]), Int64.Type),",
+                "    #\"Added Signup Year\" = Table.AddColumn(#\"Added Cohort Month Sort\", \"Signup Year\", each Date.Year([signup_date]), Int64.Type)",
+                "in",
+                "    #\"Added Signup Year\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "activity",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "activity_id",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "578ecd3a-1bbc-5c19-a1b6-488b0fb1c841",
+            "sourceColumn": "activity_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "43ae9669-174a-5fb8-aef2-e2272de7aa37",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "activity_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-mm-dd",
+            "lineageTag": "c1d4addc-8729-53ad-bc76-1cb63ab201ca",
+            "sourceColumn": "activity_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "revenue",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "$#,0.00",
+            "lineageTag": "e52c12f7-2763-5818-81cb-158e065acde8",
+            "sourceColumn": "revenue",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Activity Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "0810b644-13f2-5094-93d2-62b50387fdb3",
+            "sortByColumn": "Activity Month Sort",
+            "sourceColumn": "Activity Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Activity Month Sort",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "9bfb7a1b-3d49-5f9e-976d-c2c979ac185e",
+            "sourceColumn": "Activity Month Sort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Index",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "expression": "(YEAR(activity[activity_date]) - YEAR(RELATED(customers[signup_date]))) * 12 + (MONTH(activity[activity_date]) - MONTH(RELATED(customers[signup_date])))",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "lineageTag": "e763835f-76b5-5f51-bc90-728ce1ba6ed1",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "lineageTag": "8986ea47-dff6-5949-b5e0-91862d2faf91",
+        "partitions": [
+          {
+            "name": "activity",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\tohir\\OneDrive\\Desktop\\TAHIR_CV\\Cohort_Analysis\\activity.csv\"),[Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"activity_id\", Int64.Type}, {\"customer_id\", Int64.Type}, {\"activity_date\", type date}, {\"revenue\", type number}}),",
+                "    #\"Added Activity Month\" = Table.AddColumn(#\"Changed Type\", \"Activity Month\", each Date.ToText([activity_date], \"yyyy-MM\"), type text),",
+                "    #\"Added Activity Month Sort\" = Table.AddColumn(#\"Added Activity Month\", \"Activity Month Sort\", each Date.Year([activity_date]) * 100 + Date.Month([activity_date]), Int64.Type)",
+                "in",
+                "    #\"Added Activity Month Sort\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "KPI Measures",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "IsHidden"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Dummy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "bb727f0b-7b22-563f-bcb2-be8253d04e9f",
+            "sourceColumn": "Dummy",
+            "summarizeBy": "sum"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "4118ebf0-b72a-5172-8ee9-2c44bb8fdb28",
+        "measures": [
+          {
+            "name": "Total Customers",
+            "expression": "DISTINCTCOUNT(customers[customer_id])",
+            "formatString": "#,##0",
+            "lineageTag": "0791f33e-88c5-5336-b32a-b1136f5d514f"
+          },
+          {
+            "name": "Cohort Size",
+            "expression": "CALCULATE(DISTINCTCOUNT(customers[customer_id]), REMOVEFILTERS(activity))",
+            "formatString": "#,##0",
+            "lineageTag": "bfe073c3-98c1-50a1-afa5-47e082bbbc45"
+          },
+          {
+            "name": "Active Customers",
+            "expression": "DISTINCTCOUNT(activity[customer_id])",
+            "formatString": "#,##0",
+            "lineageTag": "35612c7a-9063-5912-b902-079d7629040b"
+          },
+          {
+            "name": "Active Customer-Months",
+            "expression": "COUNTROWS(activity)",
+            "formatString": "#,##0",
+            "lineageTag": "325f3e77-9510-5e37-b9e3-b3484d9121e8"
+          },
+          {
+            "name": "Retention Rate %",
+            "expression": [
+              "",
+              "VAR MaxActDate = CALCULATE(MAX(activity[activity_date]), ALL(activity))",
+              "VAR MaxActYM = YEAR(MaxActDate) * 12 + MONTH(MaxActDate)",
+              "VAR CurMonthIdx = SELECTEDVALUE(activity[Month Index])",
+              "VAR ActiveCust = [Active Customers]",
+              "VAR EligibleCust =",
+              "    IF(",
+              "        ISBLANK(CurMonthIdx),",
+              "        [Total Customers],",
+              "        CALCULATE(",
+              "            DISTINCTCOUNT(customers[customer_id]),",
+              "            FILTER(",
+              "                customers,",
+              "                MaxActYM - (YEAR(customers[signup_date]) * 12 + MONTH(customers[signup_date])) >= CurMonthIdx",
+              "            )",
+              "        )",
+              "    )",
+              "RETURN",
+              "    IF(ISBLANK(ActiveCust) || EligibleCust = 0, BLANK(), DIVIDE(ActiveCust, EligibleCust, 0))"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "aeb03fb9-25dd-54ca-8723-5037d012bbf9"
+          },
+          {
+            "name": "Churn Rate %",
+            "expression": "IF(ISBLANK([Retention Rate %]), BLANK(), 1 - [Retention Rate %])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "47a636ec-cbc7-5874-832f-b3a75e1ea0aa"
+          },
+          {
+            "name": "Month 1 Retention %",
+            "expression": [
+              "",
+              "VAR MaxActDate = CALCULATE(MAX(activity[activity_date]), ALL(activity))",
+              "VAR MaxActYM = YEAR(MaxActDate) * 12 + MONTH(MaxActDate)",
+              "VAR EligibleCust =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(customers[customer_id]),",
+              "        FILTER(",
+              "            customers,",
+              "            MaxActYM - (YEAR(customers[signup_date]) * 12 + MONTH(customers[signup_date])) >= 1",
+              "        )",
+              "    )",
+              "VAR ActiveN =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(activity[customer_id]),",
+              "        activity[Month Index] = 1",
+              "    )",
+              "RETURN",
+              "    IF(EligibleCust = 0, BLANK(), DIVIDE(ActiveN, EligibleCust, 0))"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "ea817834-9031-5445-92df-567e9edfee6f"
+          },
+          {
+            "name": "Month 3 Retention %",
+            "expression": [
+              "",
+              "VAR MaxActDate = CALCULATE(MAX(activity[activity_date]), ALL(activity))",
+              "VAR MaxActYM = YEAR(MaxActDate) * 12 + MONTH(MaxActDate)",
+              "VAR EligibleCust =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(customers[customer_id]),",
+              "        FILTER(",
+              "            customers,",
+              "            MaxActYM - (YEAR(customers[signup_date]) * 12 + MONTH(customers[signup_date])) >= 3",
+              "        )",
+              "    )",
+              "VAR ActiveN =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(activity[customer_id]),",
+              "        activity[Month Index] = 3",
+              "    )",
+              "RETURN",
+              "    IF(EligibleCust = 0, BLANK(), DIVIDE(ActiveN, EligibleCust, 0))"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "4ad3f4a8-8d66-5978-90b5-0eaed49925ed"
+          },
+          {
+            "name": "Month 6 Retention %",
+            "expression": [
+              "",
+              "VAR MaxActDate = CALCULATE(MAX(activity[activity_date]), ALL(activity))",
+              "VAR MaxActYM = YEAR(MaxActDate) * 12 + MONTH(MaxActDate)",
+              "VAR EligibleCust =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(customers[customer_id]),",
+              "        FILTER(",
+              "            customers,",
+              "            MaxActYM - (YEAR(customers[signup_date]) * 12 + MONTH(customers[signup_date])) >= 6",
+              "        )",
+              "    )",
+              "VAR ActiveN =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(activity[customer_id]),",
+              "        activity[Month Index] = 6",
+              "    )",
+              "RETURN",
+              "    IF(EligibleCust = 0, BLANK(), DIVIDE(ActiveN, EligibleCust, 0))"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "d1506638-40c9-55e9-918b-81aa71666f9b"
+          },
+          {
+            "name": "Month 12 Retention %",
+            "expression": [
+              "",
+              "VAR MaxActDate = CALCULATE(MAX(activity[activity_date]), ALL(activity))",
+              "VAR MaxActYM = YEAR(MaxActDate) * 12 + MONTH(MaxActDate)",
+              "VAR EligibleCust =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(customers[customer_id]),",
+              "        FILTER(",
+              "            customers,",
+              "            MaxActYM - (YEAR(customers[signup_date]) * 12 + MONTH(customers[signup_date])) >= 12",
+              "        )",
+              "    )",
+              "VAR ActiveN =",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(activity[customer_id]),",
+              "        activity[Month Index] = 12",
+              "    )",
+              "RETURN",
+              "    IF(EligibleCust = 0, BLANK(), DIVIDE(ActiveN, EligibleCust, 0))"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "868cf313-6308-5c1b-b543-81149ddb4e19"
+          },
+          {
+            "name": "Month 1 Churn %",
+            "expression": "IF(ISBLANK([Month 1 Retention %]), BLANK(), 1 - [Month 1 Retention %])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "675ab31b-e0e4-5952-b131-3d00f3b770ed"
+          },
+          {
+            "name": "Total Revenue",
+            "expression": "SUM(activity[revenue])",
+            "formatString": "$#,##0;($#,##0);$#,##0",
+            "lineageTag": "b6b72e09-ac05-5da9-b42c-fd7d89c8c000"
+          },
+          {
+            "name": "ARPU",
+            "expression": "DIVIDE([Total Revenue], [Active Customer-Months], 0)",
+            "formatString": "$#,##0.00;($#,##0.00);$#,##0.00",
+            "lineageTag": "76c919be-b903-5009-8d57-50e347930e4a"
+          },
+          {
+            "name": "Customer LTV",
+            "expression": "DIVIDE([Total Revenue], [Total Customers], 0)",
+            "formatString": "$#,##0.00;($#,##0.00);$#,##0.00",
+            "lineageTag": "0f44f51d-cc4d-5466-b8a3-49bc02c0bad2"
+          },
+          {
+            "name": "Avg Active Months",
+            "expression": "DIVIDE([Active Customer-Months], [Total Customers], 0)",
+            "formatString": "0.0",
+            "lineageTag": "5262f26e-67d6-5817-8842-5f4e2318be55"
+          },
+          {
+            "name": "Repeat Customer Rate %",
+            "expression": [
+              "",
+              "VAR RepeatCust = CALCULATE(DISTINCTCOUNT(activity[customer_id]), activity[Month Index] >= 1)",
+              "RETURN DIVIDE(RepeatCust, [Total Customers], 0)"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "c0aad28b-7927-5b5e-98eb-522179cb0c6b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KPI Measures",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i45WMlSKjQUA\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Dummy = _t]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(Source,{{\"Dummy\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
