@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Cohort_Analysis_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a019bde1-e365-5f3d-86ab-aff2fb88081a"
+  }
+}
